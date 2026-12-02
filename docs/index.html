@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phylogeny, diet, and captivity structure the bat gut microbiome</title>
+<meta name="description" content="A multi-dataset 16S rRNA analysis of the gut microbiome across 35 bat species and seven dietary guilds.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">16S rRNA comparative study &middot; Chiroptera</p>
+    <h1>Phylogeny, diet, and captivity jointly structure the bat gut microbiome</h1>
+    <p class="sub">A multi-dataset 16S rRNA analysis across 35 bat species and seven dietary guilds.</p>
+    <p class="status"><span class="dot"></span> Manuscript in preparation &mdash; results on this page are not yet peer reviewed.</p>
+    <nav class="quicklinks">
+      <a class="btn primary" href="https://github.com/mayttm/16S_bat_microbiome">Code &amp; data repository</a>
+      <a class="btn" href="https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1436627">New sequence data (PRJNA1436627)</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section id="overview">
+  <h2>What this study does</h2>
+  <p>Bat diets span a wider range than those of any other mammalian order, from arthropods to fruit, nectar, fish and blood. That makes bats an unusually good model for asking how much of the gut microbiome is set by what an animal eats and how much by what it is. Most published work, though, covers one or two species in one region, so the comparison has not been possible at scale.</p>
+  <p>We assembled nine 16S rRNA BioProjects spanning dietary guilds and continents, including one newly generated for <em>Eumops floridanus</em> (Florida bonneted bat) and <em>Tadarida brasiliensis</em> (Brazilian free-tailed bat), and analysed them as a single corrected dataset.</p>
+</section>
+
+<section id="numbers">
+  <h2>The dataset</h2>
+  <div class="stats">
+    <div class="stat"><span class="n">9</span><span class="l">BioProjects</span></div>
+    <div class="stat"><span class="n">35</span><span class="l">Bat species</span></div>
+    <div class="stat"><span class="n">7</span><span class="l">Dietary guilds</span></div>
+    <div class="stat"><span class="n">7</span><span class="l">Countries</span></div>
+    <div class="stat"><span class="n">557 / 556</span><span class="l">Samples (160&nbsp;bp / 250&nbsp;bp)</span></div>
+  </div>
+  <p class="note">Samples come from Belize, China, Mexico, the Philippines, Puerto Rico, Russia and the United States. Reads were processed into parallel 160-bp and 250-bp datasets so that conclusions could be checked against read length. Technical heterogeneity between studies was corrected with sequential ConQuR, first for BioProject and then for primer group.</p>
+</section>
+
+<section id="findings">
+  <h2>Main findings</h2>
+
+  <div class="finding">
+    <h3>Diet and host phylogeny both matter, and cannot be cleanly separated</h3>
+    <p>Host family and dietary guild are partly confounded in the available data, yet each independently explained microbiome variation, with diet explaining more. We therefore treated them as a single composite phylogeny-diet variable rather than pretending the two can be disentangled.</p>
+  </div>
+
+  <div class="finding">
+    <h3>Diversity peaks in fruit-arthropod and arthropod specialists</h3>
+    <p>Frugivorous generalist (fruit-arthropod) phyllostomids and arthropodophagous specialist vespertilionids showed the highest &alpha; diversity. Sanguivorous phyllostomids &mdash; the vampire bats &mdash; were the most compositionally distinct group in the dataset.</p>
+  </div>
+
+  <div class="finding">
+    <h3>Captivity leaves a strong mark, with a caveat</h3>
+    <p>Captive bats differed markedly from wild bats. Because captive and wild samples are not evenly spread across species and studies, the captivity effect could not be separated from species and study effects.</p>
+  </div>
+
+  <div class="finding">
+    <h3>Classifier accuracy does not survive leaving a study out</h3>
+    <p>A Random Forest classifier reached 83.7% accuracy on composite phylogeny-diet groups under standard cross-validation, but fell to 8&ndash;11% under leave-one-BioProject-out validation. The signal a model learns from pooled public 16S data is largely study specific rather than generalisable &mdash; a result we think matters well beyond bats.</p>
+  </div>
+
+  <div class="finding">
+    <h3>Only some genus-level signals are robust to read length</h3>
+    <p>The <em>Cetobacterium</em> signal in piscivorous bats held at both read lengths. The <em>Actinobacillus</em> and <em>Romboutsia</em> signals did not. Community-level patterns were captured well by 160-bp reads, while 250-bp reads improved genus-level resolution.</p>
+  </div>
+
+  <div class="finding">
+    <h3>Potentially pathogenic genera are widespread but rarely dominant</h3>
+    <p>Screening against a curated panel of 44 genera with documented pathogenic potential detected 32 of 44 at 160&nbsp;bp and 34 of 44 at 250&nbsp;bp. <em>Klebsiella</em> was the most prevalent (79&ndash;80% of samples) and <em>Clostridium</em> the most abundant (8&ndash;9%). <em>Bartonella</em> appeared in 20&ndash;21% of samples; <em>Yersinia</em> (31%) and <em>Clostridioides</em> (3%) were recovered only at 250&nbsp;bp. Most genera stayed below 25% relative abundance in the samples where they occurred, which points to co-carriage rather than single-genus dominance.</p>
+    <p class="caution"><strong>Please read this with the limitation attached.</strong> Genus-level 16S data cannot distinguish pathogenic from commensal or opportunistic strains, and cannot establish pathogenic potential. These are detections of genera that contain pathogens, not evidence of infection or of spillover risk. They require strain-level confirmation.</p>
+  </div>
+</section>
+
+<section id="methods">
+  <h2>How the analysis works</h2>
+  <ol class="pipeline">
+    <li><strong>Literature search and screening.</strong> Web of Science, Google Scholar and PubMed through December 2024; 22 candidate studies screened down to nine BioProjects with paired-end 16S data, diet information and accessible raw reads.</li>
+    <li><strong>Download and pre-processing.</strong> Raw reads retrieved from ENA, merged, primer-trimmed with Cutadapt and quality filtered.</li>
+    <li><strong>Denoising and taxonomy.</strong> QIIME 2 with Deblur, classified against SILVA 138, producing parallel 160-bp and 250-bp OTU tables.</li>
+    <li><strong>Batch correction.</strong> Sequential ConQuR, BioProject first and then primer group, with the uncorrected and single-stage tables kept for comparison.</li>
+    <li><strong>Diversity and composition.</strong> &alpha; diversity (Shannon, Simpson, observed richness), &beta; diversity (Bray-Curtis, weighted and unweighted UniFrac), PERMANOVA, and CLR-transformed relative abundance.</li>
+    <li><strong>Classification.</strong> Random Forest on composite phylogeny-diet groups, validated both by five-fold cross-validation and by leave-one-BioProject-out, with SHAP used to identify influential genera.</li>
+    <li><strong>Pathogen screening.</strong> BLASTn of reads against a curated panel of 44 genera with documented pathogenic potential.</li>
+  </ol>
+  <p class="note">Every step above has its script in the repository. Shell scripts cover download through QIIME 2; R scripts cover diversity, composition, classification and figures.</p>
+</section>
+
+<section id="data">
+  <h2>Code and data</h2>
+  <p>Everything is in <a href="https://github.com/mayttm/16S_bat_microbiome">mayttm/16S_bat_microbiome</a>.</p>
+  <table class="repo">
+    <thead><tr><th>Path</th><th>Contents</th></tr></thead>
+    <tbody>
+      <tr><td><code>shell_scripts/</code></td><td>ENA download, read pre-processing, Cutadapt, QIIME 2 / Deblur, SILVA classification, ConQuR</td></tr>
+      <tr><td><code>R_scripts/</code></td><td>Data preparation, rarefaction, &alpha; and &beta; diversity and statistics, relative abundance, variable importance, ternary plots, SHAP, pathogen heatmap, figure panels</td></tr>
+      <tr><td><code>data/metadata_excel/</code>, <code>data/metadata_txt/</code></td><td>Sample metadata for the 160-bp, 250-bp and V3-V4 datasets</td></tr>
+      <tr><td><code>data/otu_tables/</code></td><td>Corrected and uncorrected OTU tables and taxonomy for both read lengths</td></tr>
+      <tr><td><code>output/</code></td><td>Merged taxa-metadata tables and processed pathogen matrices</td></tr>
+    </tbody>
+  </table>
+  <p>New sequence data generated for this study are deposited in NCBI SRA under BioProject <a href="https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1436627">PRJNA1436627</a>. The eight previously published BioProjects are listed with their accessions in Table S1 of the supplementary material, and are available from their original submitters.</p>
+</section>
+
+<section id="citation">
+  <h2>Citing this work</h2>
+  <p>The manuscript is in preparation. Until it appears, please cite the repository and the BioProject accession, and get in touch if you would like to reference the results.</p>
+  <p class="authors"><strong>Authors.</strong> Thanaporn Thongthum, Julia E Paoli, Chiara Arcuri, Sheylle Green, Massimiliano S Tagliamonte, Jacob Beardsley, Lisa M Smith, Elizabeth Braun de Torrez, Marco Salemi, Giovanni Chillemi, Benjamin D Anderson, Cheryl Baxter, Tulio de Oliveira, Sandi Willows-Munro, Colleen T Downs, Wanda Markotter, Joanna L Coleman, Daniele Pietrucci, Carla N Mavian.</p>
+  <p class="note">University of Florida &middot; University of Tuscia &middot; Stellenbosch University &middot; Florida Fish and Wildlife Conservation Commission &middot; University of KwaZulu-Natal &middot; University of Pretoria &middot; Queens College, CUNY &middot; INMI Lazzaro Spallanzani &middot; University of Rome Tor Vergata &middot; IUCN SSC Bat Specialist Group</p>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Source for this page lives in <code>docs/</code> of the project repository.</p>
+  </div>
+</footer>
+
+</body>
+</html>
