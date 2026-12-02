@@ -20,16 +20,12 @@ supplementary material.
 
 | Path | Contents |
 | --- | --- |
+| `pipeline/` | **The current downstream analysis.** One entry point (`run_pipeline.R`) regenerates every manuscript table and figure. See [`pipeline/README.md`](pipeline/README.md). |
 | `shell_scripts/1_biosample_download/` | ENA download, file moves, renaming |
 | `shell_scripts/2_biosample_pre-processing/` | Pair merging, Cutadapt, FASTQ checks and cleaning, metadata prep |
 | `shell_scripts/3_biosample_processing/` | QIIME 2 pipeline (Cutadapt, Deblur, filtering, rarefaction, core metrics), SILVA 138 classifier, ConQuR |
 | `shell_scripts/biosample_lists/` | BioSample accession lists used for download |
-| `R_scripts/1.x` | Data preparation and rarefaction curves |
-| `R_scripts/2.x` | Alpha and beta diversity, statistics, confusion matrices, composite figures |
-| `R_scripts/3.x` | Captive/wild and diet analyses |
-| `R_scripts/4.x` | Relative abundance (family, genus), variable importance, ternary plots |
-| `R_scripts/5_pathogen_heatmap` | Pathogen screening heatmap |
-| `R_scripts/0.1`, `0.2` | ConQuR OTU comparison and SHAP analysis |
+| `R_scripts/` | The earlier hand-run working scripts, kept for provenance. Superseded by `pipeline/`. |
 | `data/metadata_excel/`, `data/metadata_txt/` | Sample metadata for the 160 bp, 250 bp and V3-V4 datasets |
 | `data/otu_tables/160bp/`, `250bp/` | Corrected and uncorrected OTU tables and taxonomy |
 | `output/` | Merged taxa-metadata tables and processed pathogen matrices |
@@ -41,11 +37,24 @@ sensitivity is assessed.
 
 ## Analysis order
 
+Upstream, once, in the shell:
+
 1. `shell_scripts/1_biosample_download/` — retrieve raw reads from ENA
 2. `shell_scripts/2_biosample_pre-processing/` — merge, trim primers, quality filter
 3. `shell_scripts/3_biosample_processing/` — Deblur denoising, SILVA 138 taxonomy, ConQuR batch correction
-4. `R_scripts/1.1_prepare_data` — build the taxa-metadata tables in `output/`
-5. `R_scripts/2.x` onward — diversity, composition, classification, figures
+
+Downstream, in R:
+
+```bash
+cd pipeline
+Rscript run_pipeline.R                              # both datasets, all steps
+Rscript run_pipeline.R --dataset 160 --steps rf     # one dataset, one step
+```
+
+Steps run in the order `prepare`, `alpha`, `beta`, `lmm`, `relabund`, `rf`,
+`lobocv`, `shap`, `pathogen`, `figures`. `shap` is excluded from a routine rerun
+because it takes about ten hours per dataset. Input paths are set in
+`pipeline/config/config_common.R`.
 
 ## A note on the pathogen screening
 

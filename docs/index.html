@@ -88,7 +88,7 @@
     <li><strong>Classification.</strong> Random Forest on composite phylogeny-diet groups, validated both by five-fold cross-validation and by leave-one-BioProject-out, with SHAP used to identify influential genera.</li>
     <li><strong>Pathogen screening.</strong> BLASTn of reads against a curated panel of 44 genera with documented pathogenic potential.</li>
   </ol>
-  <p class="note">Every step above has its script in the repository. Shell scripts cover download through QIIME 2; R scripts cover diversity, composition, classification and figures.</p>
+  <p class="note">Every step above has its script in the repository. Shell scripts cover download through QIIME 2 and ConQuR; the R pipeline in <code>pipeline/</code> covers everything downstream and runs from a single entry point, so the tables and figures in the manuscript can be regenerated with one command.</p>
 </section>
 
 <section id="data">
@@ -97,8 +97,9 @@
   <table class="repo">
     <thead><tr><th>Path</th><th>Contents</th></tr></thead>
     <tbody>
-      <tr><td><code>shell_scripts/</code></td><td>ENA download, read pre-processing, Cutadapt, QIIME 2 / Deblur, SILVA classification, ConQuR</td></tr>
-      <tr><td><code>R_scripts/</code></td><td>Data preparation, rarefaction, &alpha; and &beta; diversity and statistics, relative abundance, variable importance, ternary plots, SHAP, pathogen heatmap, figure panels</td></tr>
+      <tr><td><code>pipeline/</code></td><td>The current downstream analysis. One entry point, <code>run_pipeline.R</code>, regenerates every manuscript table and figure &mdash; preparation, &alpha; and &beta; diversity, mixed models and variance partitioning, relative abundance, random forest, leave-one-BioProject-out validation, SHAP, pathogen screening and figure panels</td></tr>
+      <tr><td><code>shell_scripts/</code></td><td>ENA download, read pre-processing, Cutadapt, QIIME 2 / Deblur, SILVA 138 classification, ConQuR</td></tr>
+      <tr><td><code>R_scripts/</code></td><td>The earlier hand-run working scripts, kept for provenance and superseded by <code>pipeline/</code></td></tr>
       <tr><td><code>data/metadata_excel/</code>, <code>data/metadata_txt/</code></td><td>Sample metadata for the 160-bp, 250-bp and V3-V4 datasets</td></tr>
       <tr><td><code>data/otu_tables/</code></td><td>Corrected and uncorrected OTU tables and taxonomy for both read lengths</td></tr>
       <tr><td><code>output/</code></td><td>Merged taxa-metadata tables and processed pathogen matrices</td></tr>
